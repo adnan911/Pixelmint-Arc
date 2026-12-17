@@ -1,3 +1,4 @@
+import { isAddress } from "viem";
 import { createConfig, http } from "wagmi";
 import { injected } from "wagmi/connectors";
 import { arc, arcTestnet } from "viem/chains";
@@ -18,10 +19,21 @@ export const ARC_EXPLORER_URL = IS_MAINNET ? "https://explorer.arc.io" : "https:
 /** Shown in the UI. The contract's own mintFee() is what is actually charged. */
 export const MINT_FEE_LABEL = "0.1 USDC";
 
-const rawAddress = IS_MAINNET
-  ? import.meta.env.VITE_NFT_CONTRACT_ADDRESS_MAINNET
-  : import.meta.env.VITE_NFT_CONTRACT_ADDRESS;
-export const NFT_CONTRACT_ADDRESS = (rawAddress ?? "").trim() as `0x${string}` | "";
+const MAINNET_NFT_CONTRACT_FALLBACK = "0xbed55fed2478cf5e715669a306804de6f53112a9" as const;
+const rawAddress = (
+  IS_MAINNET
+    ? import.meta.env.VITE_NFT_CONTRACT_ADDRESS_MAINNET
+    : import.meta.env.VITE_NFT_CONTRACT_ADDRESS
+)
+  ?.trim()
+  .replace(/^['"]|['"]$/g, "");
+export const NFT_CONTRACT_ADDRESS = (
+  rawAddress && isAddress(rawAddress)
+    ? rawAddress
+    : IS_MAINNET
+      ? MAINNET_NFT_CONTRACT_FALLBACK
+      : ""
+) as `0x${string}` | "";
 
 export const wagmiConfig = IS_MAINNET
   ? createConfig({
