@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.onchainerslab.pixelmint",
+      "sha256_cert_fingerprints": ["4D:DD:67:1B:7F:C1:99:8C:92:E0:CE:9F:55:2E:77:91:57:7E:C2:CC:60:28:1C:81:2D:9A:52:53:B6:F4:DF:75"]
+    }
+  }
+]
