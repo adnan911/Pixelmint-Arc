@@ -33,8 +33,8 @@ export const StampSelector: React.FC<StampSelectorProps> = ({
             <div className="flex-1 overflow-y-auto p-3 space-y-4 custom-scrollbar">
                 {Object.entries(categories)
                     .sort(([a], [b]) => {
-                        if (a === "Solana") return -1;
-                        if (b === "Solana") return 1;
+                        if (a === "Arc") return -1;
+                        if (b === "Arc") return 1;
                         return 0;
                     })
                     .map(([category, stamps]) => (
